@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Martin — Mechanical engineering portfolio</title>
+<meta name="claude:search" content="A personal engineering portfolio page for a mechanical engineering graduate student. It shows Formula SAE jig parts machined on a manual mill, a SolidWorks modeling exercise, a desktop wind tunnel capstone, smaller hands-on work, skills and a full resume. Styled like an engineering drawing sheet with an isometric part drawing and a title block. Also called a portfolio site, CV page or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, a student engineer showing real made things.
+   IDEA: the page behaves like an engineering drawing sheet: border zones, title block, callouts.
+   PICTURE: an isometric of his SolidWorks practice block, dimensioned, as the hero.
+   COLOUR and TYPE: white paper, graphite ink, safety-orange callouts; Barlow Condensed + IBM Plex Sans.
+   LAYOUT: name, then a full-width sheet; projects as numbered drawing sheets; resume at the end. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121518);--ink:light-dark(#16191d,#e9e7e3);--mute:light-dark(#5b6168,#a3a8ae);
+--line:light-dark(#c9cdd2,#3a4048);--soft:light-dark(#f3f4f5,#1a1e22);--acc:light-dark(#e8501a,#ff7a45);--accink:light-dark(#ffffff,#121518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(52px,9vw,104px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:24px;margin-top:28px}
+p{margin:.6em 0;max-width:68ch}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:10px max(5vw,16px)}
+nav b{font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{color:var(--acc)}
+@media(max-width:900px){nav{position:static}}
+.lede{font-size:clamp(18px,2vw,21px);max-width:60ch;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* drawing sheet */
+.sheet{position:relative;border:1.5px solid var(--ink);margin-top:34px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.sheet::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+.iso{position:relative;min-height:360px;padding:18px}
+.iso svg{width:100%;height:100%;min-height:340px;display:block}
+.tb{border-left:1.5px solid var(--ink);display:grid;grid-auto-rows:minmax(min-content,auto);align-content:end;font-size:14px}
+.tb div{border-top:1px solid var(--line);padding:9px 16px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
+.tb div:first-child{border-top:0}
+.tb span{color:var(--mute);font-size:13px}
+.tb strong{font-weight:600}
+.tb .big{font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1.1}
+@media(max-width:760px){.sheet{grid-template-columns:1fr}.tb{border-left:0;border-top:1.5px solid var(--ink)}}
+/* projects */
+.proj{border-top:1.5px solid var(--ink)}
+.ph{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:6px}
+.tag{font-size:14px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:18px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin:20px 0 0}
+.steps div{padding:12px 14px;border-left:1px solid var(--line)}
+.steps div:first-child{border-left:0}
+.steps b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:20px;color:var(--acc)}
+.steps small{font-size:14px;color:var(--mute);line-height:1.4;display:block}
+@media(max-width:600px){.steps{grid-template-columns:1fr 1fr}.steps div:nth-child(3){border-left:0}.steps div:nth-child(n+3){border-top:1px solid var(--line)}}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gal .wide{grid-column:1/-1}
+.vid video{display:block;width:auto;max-width:100%;max-height:520px;margin:0 auto;background:#000;border:1px solid var(--line)}
+.cad img{background:#fff;object-fit:contain;max-height:300px;padding:10px}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.45}
+.todo{border:1.5px dashed var(--acc);background:var(--soft);aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:16px;font-size:14px;color:var(--mute)}
+.todo b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.wide .todo{aspect-ratio:16/7}
+ul.facts{padding-left:1.1em;margin:.4em 0}
+ul.facts li{margin:.35em 0;max-width:66ch}
+.note{border-left:3px solid var(--acc);padding:4px 0 4px 16px;margin:18px 0}
+.small{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+@media(max-width:820px){.small{grid-template-columns:1fr}}
+.small.one{grid-template-columns:minmax(0,1fr);max-width:760px}
+.small article{border:1px solid var(--line);padding:22px}
+.small h3{margin-top:0}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);margin-top:20px}
+.skills div{padding:16px;border-left:1px solid var(--line)}
+.skills div:first-child{border-left:0}
+.skills h3{margin:0 0 6px;font-size:20px}
+.skills p{margin:0;font-size:15px}
+@media(max-width:820px){.skills{grid-template-columns:1fr 1fr}.skills div:nth-child(3){border-left:0}.skills div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:480px){.skills{grid-template-columns:1fr}.skills div{border-left:0}.skills div+div{border-top:1px solid var(--line)}}
+/* resume */
+.cv{background:var(--soft)}
+.cv .paper{background:var(--bg);border:1px solid var(--line);padding:clamp(20px,4vw,48px);max-width:900px}
+.cv h3{font-size:22px;border-bottom:1.5px solid var(--ink);padding-bottom:4px;margin-top:26px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;margin-top:12px}
+.row b{font-weight:600}
+.row .d{color:var(--mute);white-space:nowrap;font-size:15px}
+.cv ul{margin:4px 0 0;padding-left:1.1em}
+.cv li{margin:.25em 0}
+.cv .sub{font-size:15px;color:var(--mute)}
+footer{border-top:1.5px solid var(--ink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline}
+.mail{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Jack Martin</b><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap">
+  <h1>Jack Martin</h1>
+  <p class="lede">Mechanical engineering graduate student at NC State with a physics background. I model parts and assemblies in SolidWorks and machine chassis jig parts for Formula SAE on a manual mill. Looking for a Summer 2027 internship or co-op in design, testing or manufacturing.</p>
+  <div class="btns"><a class="btn p" href="#resume">View resume</a><a class="btn" href="https://www.linkedin.com/in/jack-martinbsphysics">LinkedIn</a><a class="btn" href="mailto:martinja14lt@gmail.com">Email me</a></div>
+
+  <div class="sheet" aria-label="Isometric drawing of a SolidWorks practice block">
+    <div class="iso"><svg id="iso" viewBox="0 0 560 360" role="img" aria-label="Isometric view of a square block with three through holes"></svg></div>
+    <div class="tb">
+      <div><span>Title</span><strong>Block, three-part assembly</strong></div>
+      <div><span>Project</span><strong>SolidWorks modeling exercise</strong></div>
+      <div><span>Software</span><strong>SolidWorks</strong></div>
+      <div><span>Sheet</span><strong>1 of 1</strong></div>
+      <div><span>Units</span><strong>Inches</strong></div>
+      <div><span>Drawn by</span><strong class="big">Jack Martin</strong></div>
+    </div>
+  </div>
+</div></header>
+
+<main id="projects">
+<section class="band proj"><div class="wrap">
+  <div class="ph"><h2>Formula SAE: machining chassis welding jigs</h2><span class="tag">NC State Formula SAE · Sept 2026 to present · Team member</span></div>
+  <p class="lede">Chassis tubes have to sit in exactly the right place while they are welded, and that takes a set of accurate jig parts. I've machined about 15 of them for the team on a manual mill.</p>
+  <div class="steps">
+    <div><b>Read</b><small>Work from the team's SolidWorks models and drawings</small></div>
+    <div><b>Set up</b><small>Fixture and indicate the stock on a manual mill</small></div>
+    <div><b>Machine</b><small>Cut each feature to the drawing's dimensions</small></div>
+    <div><b>Deliver</b><small>About 15 jig parts for chassis welding</small></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3>What I do</h3>
+      <ul class="facts">
+        <li>Machine chassis welding jig parts on a manual mill, working from SolidWorks models and drawings.</li>
+        <li>About 15 parts made for the team so far, since joining in September 2026.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What I've learned</h3>
+      <p>Making parts from someone else's drawing shows quickly which drawings are easy to machine from. It has changed how I dimension my own: from the edges a machinist actually sets up against, with every hole called out the way it gets drilled.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj"><div class="wrap">
+  <div class="ph"><h2>Desktop wind tunnel</h2><span class="tag">Physics capstone · Concordia University, Nebraska · Spring 2026 · Solo project</span></div>
+  <p class="lede">I designed and built a small wind tunnel to compare the aerodynamics of two model race cars, wrote the data logging myself, and found out a lot about what a force measurement really measures.</p>
+  <div class="grid2">
+    <div>
+      <h3>The build</h3>
+      <ul class="facts">
+        <li>A PC fan on a variable DC bench supply drives the flow, with flow straighteners to cut down turbulence before the test section.</li>
+        <li>A force sensor under the model's platform, read by an Arduino running a program I wrote, logs readings in real time over serial.</li>
+        <li>Two vehicle shapes tested: a die-cast Red Bull F1 model and a Lego F1 car, across fan voltages from 0 to 16 V, averaging about 30 readings at each setting.</li>
+      </ul>
+      <h3>Results, honestly</h3>
+      <p>Both cars' readings rose by about 1.3 sensor units between 0 and 16 V. Because the sensor sat under the platform, it measured vertical force, not drag, and the readings were uncalibrated, so the test could not say which car had less drag.</p>
+      <div class="note"><strong>What I would change.</strong> Mount the model on a sting so the load cell sits in line with the flow, calibrate it with known weights, measure airspeed in the test section, and repeat runs so the plots carry error bars.</div>
+    </div>
+    <div class="gal">
+      <figure class="wide"><img src="img/tunnel-setup.jpg" alt="Bench power supply, the clear wind tunnel with a model car inside, a Lego car in front, and a laptop showing live sensor readings" loading="lazy" width="1400" height="674"><figcaption>Full setup: bench supply driving the fan, test section, and the Arduino serial monitor logging readings.</figcaption></figure>
+      <figure><img src="img/tunnel-redbull.jpg" alt="Red Bull F1 model in the lit test section" loading="lazy" width="1400" height="1041"><figcaption>Red Bull F1 model in the test section.</figcaption></figure>
+      <figure><img src="img/tunnel-lego.jpg" alt="Lego F1 car in the lit test section" loading="lazy" width="1400" height="1050"><figcaption>Lego F1 car in the test section.</figcaption></figure>
+      <figure><img src="img/chart-redbull.jpg" alt="Chart of Arduino reading against fan voltage for the Red Bull model, rising from about 271.0 to 272.3" loading="lazy" width="724" height="436"><figcaption>Red Bull model: reading vs fan voltage.</figcaption></figure>
+      <figure><img src="img/chart-lego.jpg" alt="Chart of Arduino reading against fan voltage for the Lego car, rising from about 276.5 to 277.8" loading="lazy" width="722" height="436"><figcaption>Lego car: reading vs fan voltage.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj"><div class="wrap">
+  <div class="ph"><h2>Arduino robot car with 8th grade students</h2><span class="tag">Community project · Concordia University, Nebraska · Electronics course · May 2024</span></div>
+  <p class="lede">While studying electronics at Concordia, I led a team of five 8th grade students in building and programming an Arduino Uno robot car. Our car won the end-of-semester class competition against six other teams.</p>
+  <div class="grid2">
+    <div>
+      <h3>What I did</h3>
+      <ul class="facts">
+        <li>Led five students through building and programming the car, with an Arduino Uno driving the wheel motors.</li>
+        <li>Competed against the other six teams from my class, each a college student with a group of 4 to 5 students, over several courses and races. We won.</li>
+      </ul>
+      <h3>Dropping the sensor</h3>
+      <p>We got the distance sensor working, but it proved unreliable, too finicky to trust in a race. So we chose to drop it and calibrate the motors instead: we measured how far the car drove and how far it turned for each motor command, then programmed the courses from those measured values.</p>
+    </div>
+    <div class="gal">
+      <figure class="wide vid"><video src="img/robot-sensor.mp4" poster="img/robot-sensor-poster.jpg" controls muted playsinline loop preload="metadata" width="480" height="852"></video><figcaption>Testing the car with the distance sensor, before we dropped it for calibrated motor commands.</figcaption></figure>
+      <figure class="wide"><img src="img/robot-wiring.jpg" alt="Arduino Uno with a shield on the car chassis, with jumper wires running to the motors" loading="lazy" width="660" height="570"><figcaption>The Arduino Uno, shield and motor wiring on the chassis.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj"><div class="wrap">
+  <div class="ph"><h2>SolidWorks: three-part block assembly</h2><span class="tag">Modeling exercise · 2026</span></div>
+  <p class="lede">A practice model to build CAD skills: three parts, an assembly that mates them, and a dimensioned drawing in inches, the block shown in the drawing at the top of this page.</p>
+  <div class="grid2">
+    <div>
+      <h3>What I modeled</h3>
+      <ul class="facts">
+        <li>Three individual parts, mated into one assembly in SolidWorks.</li>
+        <li>Modeled only, to practice part modeling, assembly mates and drawings; not machined.</li>
+        <li>A drawing of the main block: three Ø.32 through holes, two on a 2.50 in pattern, and two Ø.25 × .75 deep holes in the edge.</li>
+      </ul>
+    </div>
+    <div class="gal cad">
+      <figure class="wide"><img src="img/cad-assembly.png" alt="Isometric view of the three-part assembly in SolidWorks" width="278" height="446"><figcaption>Assembly: the three parts mated together.</figcaption></figure>
+      <figure><img src="img/cad-part1.png" alt="Part 1, a block with an angled top and holes" loading="lazy" width="278" height="377"><figcaption>Part 1</figcaption></figure>
+      <figure><img src="img/cad-part2.png" alt="Part 2, a rectangular block with two holes" loading="lazy" width="242" height="447"><figcaption>Part 2</figcaption></figure>
+      <figure class="wide"><img src="img/cad-part3.png" alt="Part 3, an angled bracket with one hole" loading="lazy" width="367" height="362"><figcaption>Part 3</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj"><div class="wrap">
+  <div class="ph"><h2>Boat shelf wall cutout: from sketch to CAD</h2><span class="tag">SolidWorks · personal project</span></div>
+  <p class="lede">I was handed a marker sketch on cardboard with measurements taken on a boat, and turned it into a SolidWorks model of the wall cutout for the shelves.</p>
+  <div class="grid2">
+    <figure><img src="img/boat-sketch.jpg" alt="Hand-drawn sketch on cardboard of an irregular wall outline with dimensions in inches, including 47, 60.5, 32 1/8, 19 3/4 and 31 1/4" loading="lazy" width="1200" height="680"><figcaption>The sketch I was given: field measurements in inches, including a 47 in base, a 60.5 in tall side and a 31¼ in angled edge.</figcaption></figure>
+    <figure class="cad"><img src="img/cad-wall.png" alt="SolidWorks model of a panel with the same stepped, angled cutout" loading="lazy" width="312" height="454"><figcaption>The SolidWorks model I built from it.</figcaption></figure>
+  </div>
+  <p>Boat walls are rarely square, so the job was turning a rough, hand-measured sketch into an exact model of the stepped and angled outline.</p>
+</div></section>
+
+<section class="band proj"><div class="wrap">
+  <div class="ph"><h2>Smaller builds and hands-on work</h2></div>
+  <div class="small one">
+    <article>
+      <h3>Golf cart technician</h3>
+      <p class="tag">Freedom Golf Cars 2024 · Mile High Golf Carts 2023</p>
+      <ul class="facts">
+        <li>Diagnosed and repaired about 10 carts a week.</li>
+        <li>Serviced battery and electrical systems and replaced battery packs.</li>
+        <li>Installed custom add-ons (lights, speakers, windshields), fabricating bracket mounts where none existed.</li>
+        <li>Assembled carts from the ground up, with pre-service inspections and quality checks.</li>
+      </ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="band proj"><div class="wrap">
+  <div class="ph"><h2>Backlit lithophane and stand</h2><span class="tag">3D model · in progress</span></div>
+  <p class="lede">A curved lithophane panel, whose varying thickness turns into a photo when light shines through it, and a lit base that holds the panel in a curved slot.</p>
+  <div class="grid2">
+    <div>
+      <h3>The design</h3>
+      <ul class="facts">
+        <li>Lithophane: a curved panel about 68 mm wide and 100 mm tall, with the image encoded as thickness.</li>
+        <li>Lit base: an arc-shaped footprint with a curved slot, concentric with the panel, that locates it, and an inner curved upright.</li>
+      </ul>
+    </div>
+    <div class="gal cad">
+      <figure class="wide"><img style="max-height:560px;object-fit:contain;background:#fff;padding:10px" src="img/litho-front.jpg" alt="Front view of the lithophane panel seated in its base, showing the relief of the image" loading="lazy" width="620" height="783"><figcaption>Front view of the lithophane in its base, rendered from the STL files.</figcaption></figure>
+      <figure><img style="object-fit:contain;background:#fff;padding:10px" src="img/litho-angle.jpg" alt="Angled view of the curved lithophane seated in the slot of its base" loading="lazy" width="464" height="800"><figcaption>Angled view: the panel seated in the base's curved slot.</figcaption></figure>
+      <figure><img style="object-fit:contain;background:#fff;padding:10px" src="img/litho-base.jpg" alt="The lit base alone, showing the curved slot and the inner upright" loading="lazy" width="499" height="800"><figcaption>The base on its own, with the slot that locates the panel.</figcaption></figure>
+      <figure class="wide"><img style="object-fit:contain;background:#fff;padding:10px;max-height:560px" src="img/litho-panel.jpg" alt="The curved lithophane panel on its own, showing the image relief" loading="lazy" width="462" height="800"><figcaption>The lithophane panel on its own.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>CAD and design</h3><p>SolidWorks part modeling, assemblies and drawings</p></div>
+    <div><h3>Machining</h3><p>Manual milling, about 15 parts produced for Formula SAE</p></div>
+    <div><h3>Code and analysis</h3><p>MATLAB, Python, Arduino and C++, Excel</p></div>
+    <div><h3>Hands-on</h3><p>Mechanical assembly, diagnostics, electrical service, inspection</p></div>
+  </div>
+</div></section>
+</main>
+
+<section class="band cv" id="resume"><div class="wrap">
+  <h2 style="margin-bottom:18px">Resume</h2>
+  <div class="paper">
+    <h3 style="margin-top:0">Education</h3>
+    <div class="row"><b>M.S. Mechanical Engineering (non-thesis), North Carolina State University</b><span class="d">Aug 2026 to Spring 2028 (expected)</span></div>
+    <p class="sub">M.S. coursework: Wing Theory; Advanced Dynamics; Battery Design, Failure, and Analytics.</p>
+    <div class="row"><b>B.S. Physics, Minor in Business Administration, Concordia University, Nebraska</b><span class="d">GPA 3.27</span></div>
+    <p class="sub">Physics coursework: Statics, Thermodynamics, Electronics, Electricity and Magnetism, Computer Science I and II.</p>
+
+    <h3>Engineering projects</h3>
+    <div class="row"><b>Formula SAE, NC State · Team member</b><span class="d">Sept 2026 to present</span></div>
+    <ul><li>Modeled a three-part welding jig assembly in SolidWorks as a team modeling exercise and created its dimensioned manufacturing drawing.</li><li>Machined about 15 welding jig parts for the team's chassis on a manual mill, working from engineering drawings.</li></ul>
+    <div class="row"><b>Physics capstone: the aerodynamics of toy cars · Solo project</b><span class="d">Spring 2026</span></div>
+    <ul><li>Designed and built a desktop wind tunnel with a PC fan on a variable DC supply, flow straighteners, and an Arduino program logging force sensor data in real time.</li><li>Tested two F1 car models across fan voltages from 0 to 16 V, about 30 readings per setting; plotted results, assessed the setup's limits, and presented a poster.</li></ul>
+    <div class="row"><b>Arduino robot car · Community outreach, Concordia electronics course</b><span class="d">May 2024</span></div>
+    <ul><li>Led and mentored 5 eighth-grade students in building and programming an Arduino Uno robot car.</li><li>When the distance sensor proved unreliable, calibrated motor commands to measured distance and turn angle to program routes.</li><li>Won the end-of-semester class competition against 6 other teams across multiple courses and races.</li></ul>
+
+    <h3>Work experience</h3>
+    <div class="row"><b>Crew member · J and J Tent and Party Rentals</b><span class="d">Sept 2026 to present</span></div>
+    <ul><li>Set up and take down event tents, tables, chairs, lighting, sound systems, heaters and fans with a full crew.</li><li>Communicate in Spanish with a Spanish-speaking crew to coordinate setups safely and on schedule.</li></ul>
+    <div class="row"><b>Golf cart technician · Freedom Golf Cars; Mile High Golf Carts</b><span class="d">Summers 2023 and 2024</span></div>
+    <ul><li>Diagnosed and repaired about 10 carts per week, completed custom builds, and explained service needs to customers.</li><li>Serviced battery and electrical systems and installed custom add-ons, fabricating bracket mounts as needed.</li><li>Performed pre-service inspections and assembled carts from the ground up.</li></ul>
+
+    <h3>Skills and languages</h3>
+    <ul><li>SolidWorks (part modeling, assemblies, drawings); manual milling, about 15 parts produced.</li><li>MATLAB, Python, Arduino and C++, Excel.</li><li>English (native), Spanish (professional working proficiency).</li></ul>
+
+    <h3>Leadership and activities</h3>
+    <ul><li>Four-year baseball player at Concordia University, Nebraska.</li><li>Concordia Competitive Leadership Team; Collegiate Leadership Competition Southwestern Regional and Global Champion; Concordia Business Club.</li></ul>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p>Email <a class="mail" href="mailto:martinja14lt@gmail.com">martinja14lt@gmail.com</a></p>
+  <p>LinkedIn <a href="https://www.linkedin.com/in/jack-martinbsphysics">linkedin.com/in/jack-martinbsphysics</a></p>
+  <p class="tag">Raleigh, NC</p>
+</div></footer>
+
+<script>
+{
+const s=document.getElementById('iso');
+const W=3,H=3,T=.75,k=62,ox=200,oy=232,c=Math.cos(Math.PI/6),sn=.5;
+// x right along block width, y up, z out of the front face toward the viewer
+const P=(x,y,z)=>[ox+(x-z)*c*k,oy+((x+z)*sn-y)*k];
+const pt=(x,y,z)=>P(x,y,z).map(v=>v.toFixed(1)).join(',');
+const poly=(pts,f,cl)=>`<polygon points="${pts.map(p=>pt(...p)).join(' ')}" fill="${f}" class="${cl||''}"/>`;
+const holes=[[.5,2.39],[2.5,2.39],[1.5,.66]],r=.16;
+const ell=(hx,hy)=>{let d='';for(let i=0;i<=32;i++){const a=i/32*2*Math.PI;d+=(i?'L':'M')+pt(hx+r*Math.cos(a),hy+r*Math.sin(a),T)}return `<path d="${d}Z" class="hole"/>`};
+const front=[[0,0,T],[W,0,T],[W,H,T],[0,H,T]],top=[[0,H,0],[W,H,0],[W,H,T],[0,H,T]],side=[[W,0,0],[W,0,T],[W,H,T],[W,H,0]];
+const [a1,b1]=[P(.5,2.39,T),P(2.5,2.39,T)];
+const dy=-44;
+const lab=(x,y,t,anc)=>`<text x="${x}" y="${y}" text-anchor="${anc||'middle'}" class="lab">${t}</text>`;
+const h3=P(1.5,.66,T);
+s.innerHTML=`<style>
+#iso .f{fill:var(--bg)}#iso .t{fill:var(--soft)}#iso .sd{fill:color-mix(in srgb,var(--line) 55%,var(--bg))}
+#iso polygon{stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+#iso .hole{fill:var(--line);stroke:var(--ink);stroke-width:1.3}
+#iso .dim{stroke:var(--acc);stroke-width:1.2;fill:none}
+#iso .lab{font:600 15px "IBM Plex Sans",sans-serif;fill:var(--acc)}
+#iso .ax{stroke:var(--mute);stroke-width:1;stroke-dasharray:6 4 2 4}
+</style>
+${poly(top,'','t')}${poly(side,'','sd')}${poly(front,'','f')}
+${holes.map(h=>ell(...h)).join('')}
+<line class="ax" x1="${a1[0]-20}" y1="${a1[1]-20*sn/c}" x2="${b1[0]+20}" y2="${b1[1]+20*sn/c}"/>
+<path class="dim" d="M${a1[0]},${a1[1]-10}V${a1[1]+dy-6}M${b1[0]},${b1[1]-10}V${b1[1]+dy-6}"/>
+<path class="dim" d="M${a1[0]},${a1[1]+dy}L${b1[0]},${b1[1]+dy}" marker-start="url(#ar)" marker-end="url(#ar)"/>
+${lab((a1[0]+b1[0])/2-10,(a1[1]+b1[1])/2+dy-10,'2.50')}
+<path class="dim" d="M${h3[0]+8},${h3[1]+8}L${h3[0]+60},${h3[1]+56}H${h3[0]+90}"/>
+${lab(h3[0]+94,h3[1]+61,'Ø.32 THRU, 3 PLACES','start')}
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1L10,5L0,9Z" fill="var(--acc)"/></marker></defs>`;
+}
+</script>
+</body>
+</html>
